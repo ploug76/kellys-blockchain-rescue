@@ -305,7 +305,7 @@ function layout(){
  cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);cv.style.width=W+'px';cv.style.height=H+'px';
  portrait=H>=W*1.05;
  if(portrait){ctlH=Math.round(clamp(H*0.25,180,250)+SAFE.b);gameH=H-ctlH;GX=0;GW=W;STRIP=0;S=Math.min(W/176,gameH/240)}
- else{ctlH=0;gameH=H;const r=clamp(H*0.15,50,70);STRIP=Math.round(Math.max(SAFE.l,SAFE.r)+18+2*r+14);STRIP=Math.min(STRIP,Math.round(W*0.24));GX=STRIP;GW=W-2*STRIP;S=Math.max(1,H/240);if(GW/S<220)S=Math.max(1,GW/220)}
+ else{ctlH=0;gameH=H;const r=clamp(H*0.15,50,70);STRIP=Math.round(Math.max(SAFE.l,SAFE.r)+18+2*r+14);STRIP=Math.min(STRIP,Math.round(W*0.24));{const _rb=Math.round(Math.round(clamp(H*0.21,72,96))/2*0.82);STRIP=Math.min(Math.max(STRIP,Math.round(SAFE.r+10+4*_rb+12+8)),Math.round(W*0.3))}GX=STRIP;GW=W-2*STRIP;S=Math.max(1,H/240);if(GW/S<220)S=Math.max(1,GW/220)}
  BW=Math.ceil(GW/S);BH=Math.ceil(gameH/S);buf.width=BW;buf.height=Math.max(BH,LPX);
  layoutCtl();
 }
@@ -321,18 +321,18 @@ function layoutCtl(){
  const top=SAFE.t+8,rgt=W-SAFE.r-8;
  if(portrait){CTL.pause={x:rgt-48,y:top,w:48,h:48};CTL.mute={x:rgt-104,y:top,w:48,h:48};
   const cy=H-SAFE.b-ctlH/2+SAFE.b/2+4;const r=clamp(Math.min(W*0.2,ctlH*0.36),56,84);
-  /* Peter Oct 30 9:40 PM: cluster like his screenshot - JUMP big orange far bottom-right, ZAP smaller green up-left of it */
-  const ph=H-gameH-SAFE.b,big=Math.round(clamp(ph*0.36,92,124)),sm=Math.round(big*0.84),bot=Math.round(clamp(ph*0.14,18,46))+SAFE.b,ra=big/2,rb=sm/2;
-  CTL.A={x:W-SAFE.r-16-ra,y:H-bot-ra,r:ra};
-  CTL.B={x:W-SAFE.r-16-big-14-rb,y:Math.max(gameH+10+rb,H-bot-big*0.42-rb),r:rb};
+  /* Peter Oct 31 9:10 PM: NES pad - ZAP (green) and JUMP (orange) side by side, level, both the old ZAP size */
+  const ph=H-gameH-SAFE.b,big=Math.round(clamp(ph*0.36,92,124)),sm=Math.round(big*0.84),bot=Math.round(clamp(ph*0.14,18,46))+SAFE.b,rr=sm/2,by=H-bot-rr;
+  CTL.A={x:W-SAFE.r-16-rr,y:by,r:rr};
+  CTL.B={x:W-SAFE.r-16-sm-18-rr,y:by,r:rr};
   CTL.dpad={x:(SAFE.l+CTL.B.x-CTL.B.r)/2,y:cy,r};
  }else{
   const r=clamp(H*0.15,50,70);const cy=H-SAFE.b-r-18;
   const br=clamp(H*0.11,36,46),bx=W-STRIP/2;
-  /* Peter Oct 30 9:40 PM: cluster in the right strip - JUMP big orange bottom-right, ZAP smaller green up-left of it */
-  {const ra=Math.min(Math.round(clamp(H*0.21,72,96))/2,STRIP/2-6),rb=Math.round(ra*0.82);
-  CTL.A={x:W-SAFE.r-10-ra,y:H-SAFE.b-14-ra,r:ra};const bxx=Math.max(W-STRIP+8+rb,CTL.A.x-ra-10-rb),dx=CTL.A.x-bxx;
-  CTL.B={x:bxx,y:CTL.A.y-Math.max(ra*0.84,Math.sqrt(Math.max(0,(ra+rb+8)**2-dx*dx))),r:rb}}
+  /* Peter Oct 31 9:10 PM: NES pad in the right strip - ZAP (green) left, JUMP (orange) right, level, both the old ZAP size */
+  {const rb=Math.min(Math.round(Math.round(clamp(H*0.21,72,96))/2*0.82),Math.floor((STRIP-SAFE.r-10-12-8)/4));
+  CTL.A={x:W-SAFE.r-10-rb,y:H-SAFE.b-14-rb,r:rb};
+  CTL.B={x:CTL.A.x-2*rb-12,y:CTL.A.y,r:rb}}
   CTL.dpad={x:Math.max(SAFE.l+18+r,STRIP/2),y:cy,r:Math.min(r,STRIP/2-10)};
   CTL.pause={x:rgt-48,y:top,w:48,h:48};CTL.mute={x:rgt-104,y:top,w:48,h:48};
   if(CTL.mute.x<W-STRIP){CTL.mute={x:rgt-48,y:top+56,w:48,h:48}}
